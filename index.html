@@ -28,7 +28,7 @@ p{margin:0 0 12px;max-width:70ch}
 .wrap{max-width:1240px;margin:0 auto}
 .zone{background:var(--zone)}
 .strip{background:#663366;border-bottom:4px solid #e6007e;color:#fff;padding:12px max(5vw,16px);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
-.strip b{font-family:"Roboto Condensed";font-weight:600}
+.strip b{font-family:"Roboto Condensed",Roboto,Arial,sans-serif,Roboto,Arial,sans-serif;font-weight:600}
 nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
 nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid var(--line)}
@@ -217,13 +217,13 @@ const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const n=W<62
 if(!n){const pad=10,gap=14,bw=(W-2*pad-4*gap)/5,bh=92,y=H/2-bh/2;
 const xs=roles.map((r,i)=>pad+i*(bw+gap));
 o+=`<rect x="${xs[1]-6}" y="${y-48}" width="${xs[3]+bw-xs[1]+12}" height="${bh+60}" rx="12" fill="var(--zone)"/>`;
-o+=`<text x="${xs[2]+bw/2}" y="${y-24}" text-anchor="middle" font-family="Roboto Condensed" font-weight="600" font-size="15" fill="var(--co)">engineering-kern</text>`;
+o+=`<text x="${xs[2]+bw/2}" y="${y-24}" text-anchor="middle" font-family="Roboto Condensed, Roboto, Arial, sans-serif" font-weight="600" font-size="15" fill="var(--co)">engineering-kern</text>`;
 roles.forEach((r,i)=>{const x=xs[i],c=C[r.o];
 o+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="var(--card)" stroke="${c}" stroke-width="2"/>`;
 o+=`<rect x="${x}" y="${y}" width="${bw}" height="6" rx="3" fill="${c}"/>`;
-o+=`<text x="${x+bw/2}" y="${y+36}" text-anchor="middle" font-family="Roboto Condensed" font-weight="700" font-size="22" fill="${c}">${i+1}</text>`;
-const w=r.t.split(' & ');o+=`<text x="${x+bw/2}" y="${y+60}" text-anchor="middle" font-family="Roboto Condensed" font-weight="600" font-size="${bw<150?13:15}" fill="var(--ink)">${esc(w[0])}${w[1]?' &amp;':''}</text>`;
-if(w[1])o+=`<text x="${x+bw/2}" y="${y+78}" text-anchor="middle" font-family="Roboto Condensed" font-weight="600" font-size="${bw<150?13:15}" fill="var(--ink)">${esc(w[1])}</text>`;
+o+=`<text x="${x+bw/2}" y="${y+36}" text-anchor="middle" font-family="Roboto Condensed, Roboto, Arial, sans-serif" font-weight="700" font-size="22" fill="${c}">${i+1}</text>`;
+const w=r.t.split(' & ');o+=`<text x="${x+bw/2}" y="${y+60}" text-anchor="middle" font-family="Roboto Condensed, Roboto, Arial, sans-serif" font-weight="600" font-size="${bw<150?13:15}" fill="var(--ink)">${esc(w[0])}${w[1]?' &amp;':''}</text>`;
+if(w[1])o+=`<text x="${x+bw/2}" y="${y+78}" text-anchor="middle" font-family="Roboto Condensed, Roboto, Arial, sans-serif" font-weight="600" font-size="${bw<150?13:15}" fill="var(--ink)">${esc(w[1])}</text>`;
 if(i<4)o+=`<path d="M${x+bw+2} ${y+bh/2} l${gap-4} 0" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar)"/>`});
 const yb=y+bh;
 o+=`<path id="loop" d="M${xs[4]+bw/2} ${yb+4} C ${xs[4]+bw/2} ${H-8}, ${xs[0]+bw/2} ${H-8}, ${xs[0]+bw/2} ${yb+8}" fill="none" stroke="var(--mg)" stroke-width="2.5" stroke-dasharray="8 8" marker-end="url(#am)" style="animation:dash 2s linear infinite"/>`;
@@ -231,8 +231,8 @@ o+=`<text x="${W/2}" y="${H-14}" text-anchor="middle" font-size="14" fill="var(-
 }else{const bh=46,gap=10,x=W*0.08,bw=W*0.84,top=10;
 roles.forEach((r,i)=>{const y=top+i*(bh+gap),c=C[r.o];
 o+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="8" fill="var(--card)" stroke="${c}" stroke-width="2"/>`;
-o+=`<text x="${x+16}" y="${y+29}" font-family="Roboto Condensed" font-weight="700" font-size="17" fill="${c}">${i+1}</text>`;
-o+=`<text x="${x+40}" y="${y+29}" font-family="Roboto Condensed" font-weight="600" font-size="15" fill="var(--ink)">${esc(r.t)}</text>`});
+o+=`<text x="${x+16}" y="${y+29}" font-family="Roboto Condensed, Roboto, Arial, sans-serif" font-weight="700" font-size="17" fill="${c}">${i+1}</text>`;
+o+=`<text x="${x+40}" y="${y+29}" font-family="Roboto Condensed, Roboto, Arial, sans-serif" font-weight="600" font-size="15" fill="var(--ink)">${esc(r.t)}</text>`});
 const yE=top+4*(bh+gap)+bh/2,yS=top+bh/2;
 o+=`<path id="loop" d="M${x} ${yE} C ${x-22} ${yE}, ${x-22} ${yS}, ${x-2} ${yS}" fill="none" stroke="var(--mg)" stroke-width="2.5" stroke-dasharray="6 6" marker-end="url(#am)" style="animation:dash 2s linear infinite"/>`;
 o+=`<text x="${W/2}" y="${top+5*(bh+gap)+14}" text-anchor="middle" font-size="13" fill="var(--mg)" font-weight="600">de praktijk voedt nieuwe vragen</text>`}
