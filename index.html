@@ -37,7 +37,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .lede{font-size:18px;color:var(--mute)}
 .fig{position:relative;min-height:330px;margin-top:22px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.kern{border-left:5px solid var(--nw);background:var(--zone);padding:18px 20px;border-radius:0 10px 10px 0;font:500 clamp(18px,2.2vw,22px)/1.4 "Roboto Condensed";max-width:900px}
+.kern{border-left:5px solid var(--nw);background:var(--zone);padding:18px 20px;border-radius:0 10px 10px 0;font:500 clamp(18px,2.2vw,22px)/1.4 "Roboto Condensed",Roboto,Arial,sans-serif;max-width:900px}
 .kern small{display:block;font:13px Roboto;color:var(--mute);margin-top:8px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -47,15 +47,15 @@ ul.tight{margin:0;padding-left:18px}ul.tight li{margin-bottom:5px}
 .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
 /* matrix */
 .mx{display:grid;grid-template-columns:minmax(130px,1fr) repeat(4,minmax(0,1fr));gap:4px}
-.mx .h{background:var(--co);color:#fff;font:600 14px/1.25 "Roboto Condensed";padding:10px;border-radius:6px}
-.mx .r{background:var(--zone2);font:600 14px/1.25 "Roboto Condensed";padding:10px;border-radius:6px;border-left:5px solid var(--c)}
+.mx .h{background:var(--co);color:#fff;font:600 14px/1.25 "Roboto Condensed",Roboto,Arial,sans-serif;padding:10px;border-radius:6px}
+.mx .r{background:var(--zone2);font:600 14px/1.25 "Roboto Condensed",Roboto,Arial,sans-serif;padding:10px;border-radius:6px;border-left:5px solid var(--c)}
 .mx .r span{display:block;font:12px/1.35 Roboto;color:var(--mute);margin-top:4px}
 .mx button{position:relative;font:13px/1.35 Roboto;text-align:left;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;padding:10px 10px 22px;cursor:pointer;min-height:44px}
 .mx button:hover{border-color:var(--co)}.mx button[aria-pressed=true]{outline:3px solid var(--nw);outline-offset:-1px}
 .mx button i{position:absolute;right:6px;bottom:4px;font:600 12px Roboto;font-style:normal;padding:0 6px;border-radius:99px}
 .mx button i.ok{background:var(--co);color:#fff}.mx button i.tw{background:#e5a50a;color:#111}.mx button i.an{background:var(--nw);color:#fff}
 .core{margin-top:8px;background:var(--co);color:#fff;border-radius:6px;padding:12px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px}
-.core b{font-family:"Roboto Condensed"}
+.core b{font-family:"Roboto Condensed",Roboto,Arial,sans-serif}
 .detail{margin-top:12px}
 .react{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .react button{font:600 14px Roboto;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
@@ -66,7 +66,7 @@ textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid va
 /* wijzigingen */
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font:600 14px "Roboto Condensed";background:var(--zone2)}
+th{font:600 14px "Roboto Condensed",Roboto,Arial,sans-serif;background:var(--zone2)}
 .q{margin-bottom:16px}.q label{display:block;font-weight:600;margin-bottom:6px}
 .btn{font:600 15px Roboto;background:var(--co);color:#fff;border:0;border-radius:8px;padding:12px 18px;min-height:44px;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--co);border:1px solid var(--co)}
