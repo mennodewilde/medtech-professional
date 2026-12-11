@@ -68,6 +68,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font:600 14px "Roboto Condensed",Roboto,Arial,sans-serif;background:var(--zone2)}
 .q{margin-bottom:16px}.q label{display:block;font-weight:600;margin-bottom:6px}
+.q input,.q select{width:100%;min-height:44px;font:16px Roboto,system-ui,sans-serif;color:var(--ink);background:var(--zone);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.who .q{margin:0}
 .btn{font:600 15px Roboto;background:var(--co);color:#fff;border:0;border-radius:8px;padding:12px 18px;min-height:44px;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--co);border:1px solid var(--co)}
 .note{font-size:13px;color:var(--mute)}
@@ -87,7 +89,7 @@ a.doc{display:block;color:var(--ink);text-decoration:none;border-top:5px solid v
 <body>
 <div class="strip"><span><b>Concept ter bespreking</b> · beroepsbeeld bachelor MedTech (naam nog te bepalen)</span><span>Voorbereiding focusgroep maandag 12 januari 2027 · Fontys</span></div>
 <nav class="scroll" aria-label="Onderdelen">
-<a href="#beeld">Het beroepsbeeld</a><a href="#matrix">Rollen &amp; contexten</a><a href="#houding">Houding &amp; gedrag</a><a href="#wijzigingen">Wat is er nieuw</a><a href="#accenten">Twee accenten</a><a href="#vragen">Uw voorbereiding</a><a href="#sessie">De sessie</a><a href="#achtergrond">Achtergronddocumenten</a>
+<a href="#beeld">Het beroepsbeeld</a><a href="#matrix">Rollen &amp; contexten</a><a href="#houding">Houding &amp; gedrag</a><a href="#wijzigingen">Wat is er nieuw</a><a href="#accenten">Twee accenten</a><a href="#vragen">Uw voorbereiding</a><a href="#sessie">De sessie</a><a href="#achtergrond">Achtergronddocumenten</a><a href="en/" lang="en">English</a>
 </nav>
 
 <section class="band" id="beeld"><div class="wrap">
@@ -112,7 +114,6 @@ a.doc{display:block;color:var(--ink);text-decoration:none;border-top:5px solid v
 <ul class="tight">
 <li>Geen vastgesteld profiel: het is een werkhypothese om samen aan te scherpen.</li>
 <li>Geen indeling in vier of vijf losse opleidingen. De matrix ordent het beroep; de opleiding blijft één samenhangend geheel.</li>
-<li>Orthopedische Technologie (orthesen, prothesen, orthopedische schoenen) blijft in deze sessie buiten beschouwing en komt apart aan bod.</li>
 </ul>
 </div>
 </div></section>
@@ -129,7 +130,7 @@ a.doc{display:block;color:var(--ink);text-decoration:none;border-top:5px solid v
 
 <section class="band zone" id="houding"><div class="wrap">
 <h2>Houding en gedrag: wie de MedTech-engineer is</h2>
-<p>Een beroep is meer dan kennis en vaardigheden. In talentgericht onderwijs staan houding, gedrag en professionele identiteit gelijkwaardig naast wat iemand weet en kan. Onderstaande eerste schets komt uit dezelfde bronnen. Herkent u dit gedrag bij goede professionals in uw organisatie?</p>
+<p>Een beroep vraagt kennis, vaardigheden, houding en gedrag. In talentgericht onderwijs krijgen houding, gedrag en professionele identiteit evenveel aandacht als wat iemand weet en kan. Onderstaande eerste schets komt uit dezelfde bronnen. Herkent u dit gedrag bij goede professionals in uw organisatie?</p>
 <div class="grid3" style="margin-top:14px" id="hd"></div>
 <p class="note" style="margin-top:10px">Concept. Gedragsvoorbeelden zijn bedoeld om op te reageren; in de sessie scherpen we ze aan met situaties uit uw praktijk.</p>
 </div></section>
@@ -140,9 +141,9 @@ a.doc{display:block;color:var(--ink);text-decoration:none;border-top:5px solid v
 <table class="stack"><thead><tr><th>Aanpassing</th><th>Wat het betekent</th><th>Waarom</th></tr></thead><tbody>
 <tr><td>Nieuwe rol: Behoefte &amp; eisen</td><td>Een eigen rol voor het ophalen van gebruikers- en zorgbehoeften en die vertalen naar eisen en ontwerpconcepten.</td><td>Kern van de Mensgericht Ontwerper, en in de workshop het vaakst spontaan genoemd (requirements engineering, interviews met artsen en eindgebruikers).</td></tr>
 <tr><td>Application &amp; Lifecycle wordt Implementatie &amp; Lifecycle</td><td>Naast installatie en onderhoud ook implementatie, inpassing in de workflow, pilots in de zorg en advies aan betrokkenen.</td><td>Workshopdeelnemers zagen deze rol breder dan beschreven; adviseren is een kerntaak van de Mensgericht Ontwerper.</td></tr>
-<tr><td>Context 4 wordt Bewegen, participatie &amp; dagelijks leven</td><td>Revalidatie, slimme hulpmiddelen en zorg- en welzijnstechnologie thuis en in langdurige zorg.</td><td>Hier ligt het werkterrein van de Mensgericht Ontwerper; orthesen en prothesen (Orthopedische Technologie) vallen buiten deze sessie.</td></tr>
+<tr><td>Context 4 wordt Bewegen, participatie &amp; dagelijks leven</td><td>Revalidatie, slimme hulpmiddelen en zorg- en welzijnstechnologie thuis en in langdurige zorg.</td><td>Hier ligt het werkterrein van de Mensgericht Ontwerper.</td></tr>
 <tr><td>Rode draad zichtbaarder en breder</td><td>Ethiek, kennis van mens en gezondheid en de brugfunctie staan er nu expliciet in.</td><td>In de workshop kwam de meeste feedback juist hier terecht; de brugfunctie bleek een beroepskenmerk, geen bijzaak.</td></tr>
-<tr><td>Houding en gedrag als eigen onderdeel</td><td>Naast rollen en kennis een eerste beschrijving van de beroepshouding, met gedrag dat je in de praktijk kunt zien.</td><td>In talentgericht onderwijs wegen houding en professionele identiteit even zwaar als kennis en vaardigheden; de workshop noemde veel signalen die over houding gaan.</td></tr>
+<tr><td>Houding en gedrag als eigen onderdeel</td><td>Naast rollen en kennis een eerste beschrijving van de beroepshouding, met gedrag dat je in de praktijk kunt zien.</td><td>In talentgericht onderwijs staan kennis, vaardigheden, houding en gedrag in samenhang centraal; de workshop noemde veel signalen die over houding gaan.</td></tr>
 </tbody></table>
 </div></section>
 
@@ -158,13 +159,18 @@ a.doc{display:block;color:var(--ink);text-decoration:none;border-top:5px solid v
 
 <section class="band" id="vragen"><div class="wrap">
 <h2>Uw voorbereiding: vijf vragen</h2>
-<p>U hoeft niets in te vullen om mee te doen. Wie dat wel wil, kan hieronder antwoorden noteren en ze met de knop onderaan kopiëren, bijvoorbeeld om ze per mail te sturen of mee te nemen naar de sessie.</p>
+<p>Neem deze vragen mee naar de sessie. U kunt uw antwoorden hier noteren en ze vooraf als bestand met ons delen; dat helpt ons de sessie goed voor te bereiden. Uw reacties op de matrix gaan automatisch mee.</p>
+<div class="grid3 who" style="margin:14px 0 18px">
+<div class="q"><label for="r_naam">Naam</label><input id="r_naam" autocomplete="name"></div>
+<div class="q"><label for="r_org">Organisatie</label><input id="r_org" autocomplete="organization"></div>
+<div class="q"><label for="r_persp">Perspectief</label><select id="r_persp"><option value="">Kies…</option><option>MedTech-bedrijf of start-up</option><option>Ziekenhuis of klinische fysica</option><option>Zorg- of welzijnsorganisatie</option><option>Onderzoek of kennisinstelling</option><option>Onderwijs</option><option>Anders</option></select></div>
+</div>
 <div class="q"><label for="q1">1 · Wat doet deze professional bij u op een gewone werkdag, en in welke situatie maakt die echt het verschil?</label><textarea id="q1"></textarea></div>
 <div class="q"><label for="q2">2 · Welke rollen of contexten mist u, of zijn te smal beschreven?</label><textarea id="q2"></textarea></div>
 <div class="q"><label for="q3">3 · Herkent u twee accenten, of ziet u één beroep, of juist een andere indeling?</label><textarea id="q3"></textarea></div>
 <div class="q"><label for="q4">4 · Wat moet een startende professional minimaal weten en kunnen op het gebied van mens, gezondheid en regelgeving?</label><textarea id="q4"></textarea></div>
 <div class="q"><label for="q5">5 · Welke houding en welk gedrag verwacht u van een startende professional, en waaraan merkt u dat in de praktijk?</label><textarea id="q5"></textarea></div>
-<div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="copy">Kopieer mijn reacties</button><button class="btn ghost" id="clear">Wis mijn reacties</button></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="dl">Download mijn antwoorden (.json)</button><button class="btn ghost" id="copy">Kopieer als tekst</button><button class="btn ghost" id="clear">Wis mijn reacties</button></div>
 <p class="note" id="msg" aria-live="polite" style="margin-top:8px"></p>
 <textarea id="out" aria-label="Uw reacties als tekst" readonly></textarea>
 </div></section>
@@ -172,12 +178,12 @@ a.doc{display:block;color:var(--ink);text-decoration:none;border-top:5px solid v
 <section class="band zone" id="sessie"><div class="wrap grid2">
 <div>
 <h2>De focusgroep op 12 januari</h2>
-<p>In circa twee uur werken we samen naar een gedeeld en gedragen beroepsbeeld. We beginnen bij uw eigen beeld van de praktijk, leggen dat naast dit concept en werken daarna in kleine groepen de belangrijkste beroepssituaties uit: wat vraagt zo'n situatie aan kennis, vaardigheden én houding, en welk beroepsproduct laat dat zien? We sluiten af met wat breed gedragen is en wat nog open ligt.</p>
+<p>In circa twee uur werken we samen naar een gedeeld en gedragen beroepsbeeld. We beginnen bij uw eigen beeld van de praktijk, leggen dat naast dit concept en werken daarna in kleine groepen de belangrijkste beroepssituaties uit: wat vraagt zo'n situatie aan kennis, vaardigheden, houding en gedrag, en welk beroepsproduct laat dat zien? We sluiten af met wat breed gedragen is en wat nog open ligt.</p>
 <p>Uw inbreng vormt de basis voor de taakgebieden en afstudeerrichtingen van de opleiding. U ontvangt na afloop een verslag, met de vraag of u zich daarin herkent.</p>
 </div>
 <div class="card">
-<h3>Kunt u niet aanwezig zijn?</h3>
-<p style="font-size:15px">Uw perspectief telt ook dan. Noteer uw antwoorden bij de vijf vragen, kopieer ze en stuur ze naar Menno de Wilde, projectleider. Wij nemen ze mee in de sessie, en we benoemen in het verslag welke perspectieven ontbraken.</p>
+<h3>Uw voorbereiding delen</h3>
+<p style="font-size:15px">Wilt u uw antwoorden vooraf met ons delen? Download ze als bestand en stuur het naar Menno de Wilde, projectleider. Zo kunnen we de sessie gerichter voorbereiden.</p>
 <p style="font-size:15px;margin:0">Kent u iemand die hier niet mag ontbreken? Laat het ons weten.</p>
 </div>
 <footer style="grid-column:1/-1;margin-top:10px">Concept, december 2026. Gebaseerd op: profielmatrix MedTech v0.5 (juni 2026), opbrengsten workshop MedTech (september 2026), werkveldgesprekken 2026 en het landelijk opleidingsprofiel Mens &amp; Techniek 2025.</footer>
@@ -274,18 +280,28 @@ const hd=[
 ['Lerend en reflectief','Neemt regie over de eigen ontwikkeling, vraagt feedback en blijft bij in een snel veranderend vakgebied.','Landelijk profiel: professionaliseren; talentgericht onderwijs']];
 document.getElementById('hd').innerHTML=hd.map(([t,d,b])=>`<div class="card"><h3>${t}</h3><p style="font-size:15px">${d}</p><p class="note" style="margin:0">Bron: ${b}</p></div>`).join('');
 
-/* vragen */
+/* vragen en export */
 const qs=['q1','q2','q3','q4','q5'].map(id=>document.getElementById(id));
-qs.forEach(t=>{t.value=get(t.id);t.addEventListener('input',()=>put(t.id,t.value))});
+const who=['r_naam','r_org','r_persp'].map(id=>document.getElementById(id));
+[...qs,...who].forEach(t=>{t.value=get(t.id);t.addEventListener('input',()=>put(t.id,t.value));t.addEventListener('change',()=>put(t.id,t.value))});
 const msg=document.getElementById('msg'),out=document.getElementById('out');
-const bundle=()=>{let t='Reactie op concept beroepsbeeld MedTech-engineer (focusgroep 12 januari 2027)\n\n';
-qs.forEach(q=>{t+=`${q.labels[0].textContent}\n${q.value.trim()||'(niet ingevuld)'}\n\n`});
-const rows=[];roles.forEach((r,ri)=>ctx.forEach((c,ci)=>{const v=get(`r${ri}c${ci}`),n=get(`n${ri}c${ci}`).trim();if(v||n)rows.push(`- ${r.t} × ${c}: ${v?RL[v]:'geen keuze'}${n?' – '+n:''}`)}));
-t+='Reacties op de matrix\n'+(rows.length?rows.join('\n'):'(geen)');return t};
-document.getElementById('copy').addEventListener('click',async()=>{const txt=bundle();out.value=txt;
+const qtext=q=>q.labels[0].textContent.replace(/^\d+ · /,'');
+const data=()=>({bron:'beroepsbeeld-medtech-engineer',versie:'concept-2026-12',taal:'nl',ingevuld_op:new Date().toISOString(),
+respondent:{naam:who[0].value.trim(),organisatie:who[1].value.trim(),perspectief:who[2].value},
+vragen:qs.map((q,i)=>({nr:i+1,vraag:qtext(q),antwoord:q.value.trim()})),
+matrix:roles.flatMap((r,ri)=>ctx.map((c,ci)=>({rol:r.t,context:c,reactie:get(`r${ri}c${ci}`)?RL[get(`r${ri}c${ci}`)]:'',toelichting:get(`n${ri}c${ci}`).trim()})).filter(x=>x.reactie||x.toelichting))});
+const asText=d=>`Reactie op concept beroepsbeeld MedTech-engineer\n${[d.respondent.naam,d.respondent.organisatie,d.respondent.perspectief].filter(Boolean).join(' · ')}\n\n`+
+d.vragen.map(v=>`${v.nr}. ${v.vraag}\n${v.antwoord||'(niet ingevuld)'}`).join('\n\n')+'\n\nReacties op de matrix\n'+(d.matrix.length?d.matrix.map(m=>`- ${m.rol} × ${m.context}: ${m.reactie||'geen keuze'}${m.toelichting?' – '+m.toelichting:''}`).join('\n'):'(geen)');
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+document.getElementById('dl').addEventListener('click',()=>{const d=data(),json=JSON.stringify(d,null,2);
+const name=`beroepsbeeld-reactie${d.respondent.naam?'-'+slug(d.respondent.naam):''}-${d.ingevuld_op.slice(0,10)}.json`;
+try{const u=URL.createObjectURL(new Blob([json],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
+msg.textContent=`Bestand ${name} wordt gedownload. Stuur het als bijlage naar Menno de Wilde. Lukt downloaden niet? Gebruik dan “Kopieer als tekst”.`;out.style.display='none'}
+catch(e){out.value=json;out.style.display='block';out.select();msg.textContent='Downloaden lukt hier niet: kopieer de tekst hieronder en stuur die mee.'}});
+document.getElementById('copy').addEventListener('click',async()=>{const txt=asText(data());out.value=txt;
 try{await navigator.clipboard.writeText(txt);msg.textContent='Gekopieerd. U kunt de tekst nu in een mail plakken.';out.style.display='none'}catch(e){out.style.display='block';out.select();msg.textContent='Kopiëren werd geblokkeerd: selecteer de tekst hieronder en kopieer die zelf.'}});
 document.getElementById('clear').addEventListener('click',()=>{if(msg.dataset.arm!=='1'){msg.dataset.arm='1';msg.textContent='Klik nogmaals om al uw reacties te wissen.';return}
-msg.dataset.arm='';qs.forEach(q=>{q.value='';put(q.id,'')});roles.forEach((r,ri)=>ctx.forEach((c,ci)=>{put(`r${ri}c${ci}`,'');put(`n${ri}c${ci}`,'')}));out.style.display='none';cur=null;mxd.innerHTML='<span class="note">Kies een cel in de matrix.</span>';render();msg.textContent='Uw reacties zijn gewist.'});
+msg.dataset.arm='';[...qs,...who].forEach(q=>{q.value='';put(q.id,'')});roles.forEach((r,ri)=>ctx.forEach((c,ci)=>{put(`r${ri}c${ci}`,'');put(`n${ri}c${ci}`,'')}));out.style.display='none';cur=null;mxd.innerHTML='<span class="note">Kies een cel in de matrix.</span>';render();msg.textContent='Uw reacties zijn gewist.'});
 }
 </script>
 </body>

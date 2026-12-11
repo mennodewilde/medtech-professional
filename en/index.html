@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedTech engineer professional profile (draft)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: uitnodigend en precies; een concept dat om reactie vraagt, niet een folder
+   IDEA: een werkblad bij een engineering-datasheet: de keten van hulpvraag tot gebruik, met invulruimte
+   PICTURE: de beroepsketen in vijf rollen als lus, met engineering-kern boven en mens & context onder
+   COLOUR and TYPE: lichte Fontys-variant: paars (MedTech), magenta (MGO), oranje (nieuw); Roboto
+   LAYOUT: titelstrook, held met keten, dan matrix als werkblad, dan wijzigingen, accenten, vragen */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#140c16);--ink:light-dark(#10131c,#e8ebf5);--mute:light-dark(#4b5165,#a3abc2);
+--co:light-dark(#663366,#c89bd0);--mg:light-dark(#d1006f,#ff5fae);--nw:light-dark(#e56b00,#ffa04d);
+--zone:light-dark(#f6f0f6,#1e1321);--zone2:light-dark(#ecdfec,#2b1c2f);--line:light-dark(#dccbdc,#3d2a42);--card:light-dark(#ffffff,#1a101c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Roboto Condensed",Roboto,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:600;margin-bottom:10px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.zone{background:var(--zone)}
+.strip{background:#663366;border-bottom:4px solid #e6007e;color:#fff;padding:12px max(5vw,16px);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+.strip b{font-family:"Roboto Condensed",Roboto,Arial,sans-serif,Roboto,Arial,sans-serif;font-weight:600}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{background:var(--zone2)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.lede{font-size:18px;color:var(--mute)}
+.fig{position:relative;min-height:330px;margin-top:22px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.kern{border-left:5px solid var(--nw);background:var(--zone);padding:18px 20px;border-radius:0 10px 10px 0;font:500 clamp(18px,2.2vw,22px)/1.4 "Roboto Condensed",Roboto,Arial,sans-serif;max-width:900px}
+.kern small{display:block;font:13px Roboto;color:var(--mute);margin-top:8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+ul.tight{margin:0;padding-left:18px}ul.tight li{margin-bottom:5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:12px 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+/* matrix */
+.mx{display:grid;grid-template-columns:minmax(130px,1fr) repeat(4,minmax(0,1fr));gap:4px}
+.mx .h{background:var(--co);color:#fff;font:600 14px/1.25 "Roboto Condensed",Roboto,Arial,sans-serif;padding:10px;border-radius:6px}
+.mx .r{background:var(--zone2);font:600 14px/1.25 "Roboto Condensed",Roboto,Arial,sans-serif;padding:10px;border-radius:6px;border-left:5px solid var(--c)}
+.mx .r span{display:block;font:12px/1.35 Roboto;color:var(--mute);margin-top:4px}
+.mx button{position:relative;font:13px/1.35 Roboto;text-align:left;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;padding:10px 10px 22px;cursor:pointer;min-height:44px}
+.mx button:hover{border-color:var(--co)}.mx button[aria-pressed=true]{outline:3px solid var(--nw);outline-offset:-1px}
+.mx button i{position:absolute;right:6px;bottom:4px;font:600 12px Roboto;font-style:normal;padding:0 6px;border-radius:99px}
+.mx button i.ok{background:var(--co);color:#fff}.mx button i.tw{background:#e5a50a;color:#111}.mx button i.an{background:var(--nw);color:#fff}
+.core{margin-top:8px;background:var(--co);color:#fff;border-radius:6px;padding:12px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.core b{font-family:"Roboto Condensed",Roboto,Arial,sans-serif}
+.detail{margin-top:12px}
+.react{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.react button{font:600 14px Roboto;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.react button[aria-pressed=true]{background:var(--co);color:#fff;border-color:var(--co)}
+.detail textarea,.q textarea{width:100%;min-height:80px;font:16px/1.45 Roboto;color:var(--ink);background:var(--zone);border:1px solid var(--line);border-radius:6px;padding:10px;resize:vertical}
+textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--nw);outline-offset:2px}
+.count{font-size:14px;color:var(--mute);margin-top:8px}
+/* wijzigingen */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 14px "Roboto Condensed",Roboto,Arial,sans-serif;background:var(--zone2)}
+.q{margin-bottom:16px}.q label{display:block;font-weight:600;margin-bottom:6px}
+.q input,.q select{width:100%;min-height:44px;font:16px Roboto,system-ui,sans-serif;color:var(--ink);background:var(--zone);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.who .q{margin:0}
+.btn{font:600 15px Roboto;background:var(--co);color:#fff;border:0;border-radius:8px;padding:12px 18px;min-height:44px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--co);border:1px solid var(--co)}
+.note{font-size:13px;color:var(--mute)}
+#out{width:100%;min-height:180px;margin-top:10px;font:14px/1.45 ui-monospace,monospace;display:none}
+.acc{border-top:5px solid var(--c)}
+footer{font-size:13px;color:var(--mute)}
+a.doc{display:block;color:var(--ink);text-decoration:none;border-top:5px solid var(--co)}a.doc:hover{border-color:var(--mg)}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.mx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mx .corner,.mx .h{display:none}.mx .r{grid-column:1/-1}
+.mx button::before{content:attr(data-ctx);display:block;font-weight:600;font-size:12px;color:var(--co);margin-bottom:2px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#loop{animation:none!important}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="strip"><span><b>Draft for discussion</b> · professional profile, bachelor MedTech (name to be decided)</span><span>Preparation focus group Monday 12 January 2027 · Fontys</span></div>
+<nav class="scroll" aria-label="Sections">
+<a href="#beeld">The profile</a><a href="#matrix">Roles &amp; contexts</a><a href="#houding">Attitude &amp; behaviour</a><a href="#wijzigingen">What is new</a><a href="#accenten">Two emphases</a><a href="#vragen">Your preparation</a><a href="#sessie">The session</a><a href="#achtergrond">Background documents</a><a href="../" lang="nl">Nederlands</a>
+</nav>
+
+<section class="band" id="beeld"><div class="wrap">
+<h1>The MedTech engineer: from care need to technology that works in practice</h1>
+<p class="lede" style="margin-top:14px">Within its bachelor programme Mens &amp; Techniek (Human &amp; Technology), Fontys is developing a degree for engineers who design, develop, validate and implement technology for health and care. This draft brings two sources together: the provisional MedTech profile matrix and the current professional profile of the Human-Centred Designer. We would like to hear what you recognise, what you miss and what should change.</p>
+<div class="fig" role="img" aria-label="The professional chain in five roles: needs and requirements, product development, system integration, test and validation, implementation and lifecycle. The middle three form the engineering core; the first and last are closest to people and context. An arrow from implementation back to needs closes the loop."><svg id="chain"></svg></div>
+<div class="kern" style="margin-top:26px">The MedTech engineer designs, develops, validates and implements safe and usable technology for health and care, by connecting engineering, the medical context and the everyday life of the user.<small>Draft wording: a merger of the MedTech profile and the professional profile of the Human-Centred Designer.</small></div>
+</div></section>
+
+<section class="band zone" id="herkomst"><div class="wrap grid2">
+<div>
+<h2>What this draft is based on</h2>
+<ul class="tight">
+<li><b>Interviews</b> with regional MedTech companies, hospitals and knowledge institutions in 2026.</li>
+<li><b>Workshop, September 2026</b>, with 22 participants from education and industry. Strongest signals: the bridging role between technology and care, eliciting needs and requirements, implementation in care practice, and quality &amp; regulatory.</li>
+<li><b>MedTech profile matrix v0.5</b>, with four professional roles in four medical-technology contexts.</li>
+<li><b>Professional profile of the Human-Centred Designer</b> from the national programme profile Mens &amp; Techniek: designing and optimising solutions that support the participation of end users in health and social care, in co-creation with those involved.</li>
+</ul>
+</div>
+<div>
+<h2>What this draft is not</h2>
+<ul class="tight">
+<li>Not an adopted profile: it is a working hypothesis to sharpen together.</li>
+<li>Not a split into four or five separate programmes. The matrix structures the profession; the programme remains one coherent whole.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="matrix"><div class="wrap">
+<h2>Five roles in four contexts</h2>
+<p>A graduate does not start out in every cell, but should recognise them all and be able to work with them. The colour shows where a description comes from. Click a cell to respond; your responses are stored in this browser only.</p>
+<div class="legend"><span style="--c:var(--co)">from MedTech profile matrix</span><span style="--c:var(--mg)">from Human-Centred Designer profile</span><span style="--c:var(--nw)">new or adapted proposal</span></div>
+<div class="mx" id="mx"></div>
+<div class="core"><b>Running through all roles:</b><span>quality, regulatory &amp; ethics</span><span>human-centred design &amp; co-creation</span><span>systems engineering</span><span>data/AI, modelling &amp; simulation</span><span>knowledge of people &amp; health</span><span>sustainability &amp; manufacturability</span><span>professional conduct &amp; bridging role</span></div>
+<div class="card detail" id="mxd" aria-live="polite"><span class="note">Choose a cell in the matrix.</span></div>
+<p class="count" id="count"></p>
+</div></section>
+
+<section class="band zone" id="houding"><div class="wrap">
+<h2>Attitude and behaviour: who the MedTech engineer is</h2>
+<p>A profession calls for knowledge, skills, attitude and behaviour. In talent-oriented education (Fontys TGO), attitude, behaviour and professional identity receive as much attention as what someone knows and can do. The first sketch below draws on the same sources. Do you recognise this behaviour in good professionals in your organisation?</p>
+<div class="grid3" style="margin-top:14px" id="hd"></div>
+<p class="note" style="margin-top:10px">Draft. The behavioural examples are meant to respond to; in the session we will refine them with situations from your practice.</p>
+</div></section>
+
+<section class="band" id="wijzigingen"><div class="wrap">
+<h2>What changes compared with the earlier profile matrix</h2>
+<p>Five changes, each with its reason. We would especially like to hear whether these hold.</p>
+<table class="stack"><thead><tr><th>Change</th><th>What it means</th><th>Why</th></tr></thead><tbody>
+<tr><td>New role: Needs &amp; requirements</td><td>A distinct role for eliciting user and care needs and translating them into requirements and design concepts.</td><td>Core of the Human-Centred Designer, and the item most often raised spontaneously in the workshop (requirements engineering, interviews with clinicians and end users).</td></tr>
+<tr><td>Application &amp; Lifecycle becomes Implementation &amp; Lifecycle</td><td>Besides installation and maintenance, also implementation, workflow integration, pilots in care settings and advising stakeholders.</td><td>Workshop participants saw this role as broader than described; advising is a core task of the Human-Centred Designer.</td></tr>
+<tr><td>Context 4 becomes Movement, participation &amp; daily life</td><td>Rehabilitation, smart assistive devices and health and care technology at home and in long-term care.</td><td>This is the field of work of the Human-Centred Designer.</td></tr>
+<tr><td>Common thread more visible and broader</td><td>Ethics, knowledge of people and health, and the bridging role are now explicit.</td><td>Most workshop feedback landed here; the bridging role proved to be a defining trait, not a side issue.</td></tr>
+<tr><td>Attitude and behaviour as a section of its own</td><td>Alongside roles and knowledge, a first description of professional attitude, with behaviour you can observe in practice.</td><td>Talent-oriented education centres on knowledge, skills, attitude and behaviour together; the workshop raised many signals about attitude.</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band zone" id="accenten"><div class="wrap">
+<h2>One profession, two emphases?</h2>
+<p>One possible elaboration is a shared foundation with two specialisations. The split below is a first line of thought to respond to, not a decision.</p>
+<div class="grid2" style="margin-top:14px">
+<div class="card acc" style="--c:var(--co)"><h3>Emphasis: MedTech engineering</h3><p style="font-size:15px">Centre of gravity in the engineering core: product development, system integration, test and validation. Often works on taking a proof of concept to a robust, testable product.</p><ul class="tight" style="font-size:15px"><li><b>Typical workplace:</b> MedTech companies and start-ups, R&amp;D departments, technical and clinical physics services</li><li><b>Typical professional product:</b> working prototype, system architecture, verification and validation report</li></ul></div>
+<div class="card acc" style="--c:var(--mg)"><h3>Emphasis: human-centred design</h3><p style="font-size:15px">Centre of gravity at the outer ends of the chain: needs and requirements, co-creative design, implementation and embedding with the user. Often works with end users and care professionals in their own setting.</p><ul class="tight" style="font-size:15px"><li><b>Typical workplace:</b> health and social care organisations, rehabilitation centres, design and innovation teams, assistive technology suppliers</li><li><b>Typical professional product:</b> user research and requirements set, design concept, implementation plan</li></ul></div>
+</div>
+<p class="note" style="margin-top:10px">Typical workplaces and products are indicative and based on the sources above; they have not yet been tested with employers.</p>
+</div></section>
+
+<section class="band" id="vragen"><div class="wrap">
+<h2>Your preparation: five questions</h2>
+<p>Please bring these questions to the session. You can note your answers here and share them with us beforehand as a file; that helps us prepare the session well. Your responses to the matrix are included automatically.</p>
+<div class="grid3 who" style="margin:14px 0 18px">
+<div class="q"><label for="r_naam">Name</label><input id="r_naam" autocomplete="name"></div>
+<div class="q"><label for="r_org">Organisation</label><input id="r_org" autocomplete="organization"></div>
+<div class="q"><label for="r_persp">Perspective</label><select id="r_persp"><option value="">Choose…</option><option>MedTech company or start-up</option><option>Hospital or clinical physics</option><option>Health or social care organisation</option><option>Research or knowledge institution</option><option>Education</option><option>Other</option></select></div>
+</div>
+<div class="q"><label for="q1">1 · What does this professional do on an ordinary working day in your organisation, and in which situation do they really make the difference?</label><textarea id="q1"></textarea></div>
+<div class="q"><label for="q2">2 · Which roles or contexts are missing, or described too narrowly?</label><textarea id="q2"></textarea></div>
+<div class="q"><label for="q3">3 · Do you recognise two emphases, or do you see one profession, or a different division altogether?</label><textarea id="q3"></textarea></div>
+<div class="q"><label for="q4">4 · What must a starting professional at least know and be able to do regarding people, health and regulation?</label><textarea id="q4"></textarea></div>
+<div class="q"><label for="q5">5 · What attitude and behaviour do you expect from a starting professional, and how do you notice it in practice?</label><textarea id="q5"></textarea></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="dl">Download my answers (.json)</button><button class="btn ghost" id="copy">Copy as text</button><button class="btn ghost" id="clear">Clear my responses</button></div>
+<p class="note" id="msg" aria-live="polite" style="margin-top:8px"></p>
+<textarea id="out" aria-label="Your responses as text" readonly></textarea>
+</div></section>
+
+<section class="band zone" id="sessie"><div class="wrap grid2">
+<div>
+<h2>The focus group on 12 January</h2>
+<p>In about two hours we work together towards a shared and supported professional profile. We start from your own view of practice, set it against this draft, and then work out the key professional situations in small groups: what does such a situation require in knowledge, skills, attitude and behaviour, and which professional product demonstrates it? We close with what is broadly supported and what remains open.</p>
+<p>Your input forms the basis for the programme’s task areas and specialisations. Afterwards you will receive a report and be asked whether you recognise yourself in it.</p>
+</div>
+<div class="card">
+<h3>Sharing your preparation</h3>
+<p style="font-size:15px">Would you like to share your answers with us beforehand? Download them as a file and send it to Menno de Wilde, project lead. That helps us prepare the session more specifically.</p>
+<p style="font-size:15px;margin:0">Do you know someone who should not be missing? Please let us know.</p>
+</div>
+<footer style="grid-column:1/-1;margin-top:10px">Draft, December 2026. Based on: MedTech profile matrix v0.5 (June 2026), outcomes of the MedTech workshop (September 2026), interviews 2026 and the national programme profile Mens &amp; Techniek 2025.</footer>
+</div></section>
+
+<section class="band" id="achtergrond"><div class="wrap">
+<h2>Background documents</h2>
+<p>The two sources this draft relies on most. Both are in Dutch.</p>
+<div class="grid2" style="margin-top:12px">
+<a class="card doc" href="../profielmatrix-v0.5.html" hreflang="nl"><h3>MedTech profile matrix v0.5</h3><p style="font-size:15px;margin:0">Provisional profile matrix with four professional roles in four medical-technology contexts, June 2026. Draft.</p><span class="note">Web page, Dutch</span></a>
+<a class="card doc" href="../docs/landelijk-opleidingsprofiel-mens-en-techniek-2025.pdf" hreflang="nl"><h3>National programme profile Mens &amp; Techniek 2025</h3><p style="font-size:15px;margin:0">The national profile with competences and exit levels, including the profile of the Human-Centred Designer (Fontys, p. 19).</p><span class="note">PDF, 4 MB, Dutch</span></a>
+</div>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const C={m:'var(--co)',g:'var(--mg)',n:'var(--nw)'};
+const roles=[
+{t:'Needs & requirements',d:'Elicits needs from end users, care professionals and other stakeholders, understands their context and translates it into requirements and design concepts.',o:'n'},
+{t:'Product development',d:'Develops medical products, devices, assistive technology and subsystems from idea to working prototype.',o:'m'},
+{t:'System integration',d:'Combines hardware, software, data, user context and medical requirements into a coherent system.',o:'m'},
+{t:'Test & validation',d:'Designs and carries out tests to show that technology works safely, reliably and usably, including with end users.',o:'m'},
+{t:'Implementation & lifecycle',d:'Guides introduction, integration into everyday practice, maintenance and further development, and advises stakeholders.',o:'n'}];
+const ctx=['Diagnostics, measurement & imaging','Medical equipment, intervention & therapy','Monitoring, connected care & digital systems','Movement, participation & daily life'];
+const cells=[
+[['Finds out what clinicians and patients really need from a measurement or test and captures it as requirements','n'],['Maps workflow, use-related risks and clinicians’ wishes and translates them into requirements and interface concepts','n'],['Designs with patients, informal carers and care providers how monitoring fits into daily life and the care process','n'],['Gets to know the end user’s everyday world and co-designs solutions that support participation','g']],
+[['Develops point-of-care devices, sensors, readers or parts of imaging systems','m'],['Develops devices, accessories or mechatronic subsystems','m'],['Develops wearables, measurement solutions and connected monitoring products','m'],['Develops rehabilitation products, smart assistive devices and care technology into a working prototype','n']],
+[['Integrates optics, sensors, microfluidics, software and data processing','m'],['Brings together hardware, software, interfaces, safety requirements and context of use','m'],['Integrates sensors, connectivity, data, algorithms and care infrastructure','m'],['Integrates biomechanics, sensing, material choice and daily use','m']],
+[['Assesses measurement accuracy, reproducibility and system performance','m'],['Tests safety, reliability, performance and system behaviour','m'],['Assesses signal quality, robustness, data chain and use','m'],['Assesses function, load, comfort and usability, together with end users','g']],
+[['Supports application, configuration, maintenance and feedback to development','m'],['Supports installation, upgrades, fault analysis, training and product feedback','m'],['Guides deployment, configuration, updates and user feedback','m'],['Guides adjustment, personalisation and embedding at home or in the care setting, and advises stakeholders','n']]];
+const ORIG={m:'MedTech profile matrix',g:'Human-Centred Designer profile',n:'new or adapted proposal'};
+
+/* keten */
+const s=document.getElementById('chain');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const n=W<620;let o='';
+if(!n){const pad=10,gap=14,bw=(W-2*pad-4*gap)/5,bh=92,y=H/2-bh/2;
+const xs=roles.map((r,i)=>pad+i*(bw+gap));
+o+=`<rect x="${xs[1]-6}" y="${y-48}" width="${xs[3]+bw-xs[1]+12}" height="${bh+60}" rx="12" fill="var(--zone)"/>`;
+o+=`<text x="${xs[2]+bw/2}" y="${y-24}" text-anchor="middle" font-family="Roboto Condensed, Roboto, Arial, sans-serif" font-weight="600" font-size="15" fill="var(--co)">engineering core</text>`;
+roles.forEach((r,i)=>{const x=xs[i],c=C[r.o];
+o+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="var(--card)" stroke="${c}" stroke-width="2"/>`;
+o+=`<rect x="${x}" y="${y}" width="${bw}" height="6" rx="3" fill="${c}"/>`;
+o+=`<text x="${x+bw/2}" y="${y+36}" text-anchor="middle" font-family="Roboto Condensed, Roboto, Arial, sans-serif" font-weight="700" font-size="22" fill="${c}">${i+1}</text>`;
+const w=r.t.split(' & ');o+=`<text x="${x+bw/2}" y="${y+60}" text-anchor="middle" font-family="Roboto Condensed, Roboto, Arial, sans-serif" font-weight="600" font-size="${bw<150?13:15}" fill="var(--ink)">${esc(w[0])}${w[1]?' &amp;':''}</text>`;
+if(w[1])o+=`<text x="${x+bw/2}" y="${y+78}" text-anchor="middle" font-family="Roboto Condensed, Roboto, Arial, sans-serif" font-weight="600" font-size="${bw<150?13:15}" fill="var(--ink)">${esc(w[1])}</text>`;
+if(i<4)o+=`<path d="M${x+bw+2} ${y+bh/2} l${gap-4} 0" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar)"/>`});
+const yb=y+bh;
+o+=`<path id="loop" d="M${xs[4]+bw/2} ${yb+4} C ${xs[4]+bw/2} ${H-8}, ${xs[0]+bw/2} ${H-8}, ${xs[0]+bw/2} ${yb+8}" fill="none" stroke="var(--mg)" stroke-width="2.5" stroke-dasharray="8 8" marker-end="url(#am)" style="animation:dash 2s linear infinite"/>`;
+o+=`<text x="${W/2}" y="${H-14}" text-anchor="middle" font-size="14" fill="var(--mg)" font-weight="600">people &amp; context: practice feeds new questions</text>`;
+}else{const bh=46,gap=10,x=W*0.08,bw=W*0.84,top=10;
+roles.forEach((r,i)=>{const y=top+i*(bh+gap),c=C[r.o];
+o+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="8" fill="var(--card)" stroke="${c}" stroke-width="2"/>`;
+o+=`<text x="${x+16}" y="${y+29}" font-family="Roboto Condensed, Roboto, Arial, sans-serif" font-weight="700" font-size="17" fill="${c}">${i+1}</text>`;
+o+=`<text x="${x+40}" y="${y+29}" font-family="Roboto Condensed, Roboto, Arial, sans-serif" font-weight="600" font-size="15" fill="var(--ink)">${esc(r.t)}</text>`});
+const yE=top+4*(bh+gap)+bh/2,yS=top+bh/2;
+o+=`<path id="loop" d="M${x} ${yE} C ${x-22} ${yE}, ${x-22} ${yS}, ${x-2} ${yS}" fill="none" stroke="var(--mg)" stroke-width="2.5" stroke-dasharray="6 6" marker-end="url(#am)" style="animation:dash 2s linear infinite"/>`;
+o+=`<text x="${W/2}" y="${top+5*(bh+gap)+14}" text-anchor="middle" font-size="13" fill="var(--mg)" font-weight="600">practice feeds new questions</text>`}
+s.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mg)"/></marker></defs>`+o;
+s.parentElement.style.minHeight=n?'310px':'330px'};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+/* opslag */
+const K='mt-profile-en-';
+const get=k=>{try{return localStorage.getItem(K+k)||''}catch(e){return''}};
+const put=(k,v)=>{try{v?localStorage.setItem(K+k,v):localStorage.removeItem(K+k)}catch(e){}};
+const RL={ok:'I recognise this',tw:'Not sure',an:'Should change'};
+
+/* matrix */
+const mx=document.getElementById('mx'),mxd=document.getElementById('mxd'),count=document.getElementById('count');
+const badge=(r,c)=>{const v=get(`r${r}c${c}`);return v?`<i class="${v}">${RL[v]}</i>`:''};
+const render=()=>{mx.innerHTML='<div class="corner"></div>'+ctx.map(c=>`<div class="h">${esc(c)}</div>`).join('')+
+roles.map((r,ri)=>`<div class="r" style="--c:${C[r.o]}">${ri+1} · ${esc(r.t)}<span>${esc(r.d)}</span></div>`+cells[ri].map((x,ci)=>`<button type="button" style="--c:${C[x[1]]}" data-r="${ri}" data-c="${ci}" data-ctx="${esc(ctx[ci])}" aria-pressed="false">${esc(x[0])}${badge(ri,ci)}</button>`).join('')).join('');
+let n=0;roles.forEach((r,ri)=>ctx.forEach((c,ci)=>{if(get(`r${ri}c${ci}`))n++}));
+count.textContent=n?`You responded to ${n} of the 20 cells.`:''};
+let cur=null;
+const open=(ri,ci)=>{cur=[ri,ci];mx.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==ri&&b.dataset.c==ci?'true':'false'));
+const x=cells[ri][ci],v=get(`r${ri}c${ci}`);
+mxd.innerHTML=`<h3>${esc(roles[ri].t)} · ${esc(ctx[ci])}</h3><p style="margin:0 0 4px">${esc(x[0])}.</p><p class="note" style="margin:0">Source: ${ORIG[x[1]]}</p>
+<div class="react" role="group" aria-label="Your response">${Object.keys(RL).map(k=>`<button type="button" data-v="${k}" aria-pressed="${v===k}">${RL[k]}</button>`).join('')}</div>
+<p class="note" style="margin:0 0 6px">Think about attitude too: which behaviour makes the difference here?</p><label for="cn" class="note">Comment (optional)</label><textarea id="cn"></textarea>`;
+const t=mxd.querySelector('#cn');t.value=get(`n${ri}c${ci}`);t.addEventListener('input',()=>put(`n${ri}c${ci}`,t.value))};
+mx.addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(+b.dataset.r,+b.dataset.c)});
+mxd.addEventListener('click',e=>{const b=e.target.closest('.react button');if(!b||!cur)return;const k=`r${cur[0]}c${cur[1]}`;put(k,get(k)===b.dataset.v?'':b.dataset.v);render();open(cur[0],cur[1])});
+render();
+
+/* houding */
+const hd=[
+['Connecting','Speaks the language of researchers, clinicians, companies and users, and actively seeks out people who see things differently.','Workshop: the engineer as linchpin between stakeholders; Human-Centred Designer works in connection with others'],
+['Human-centred','Takes end users and care professionals seriously as design partners and tests assumptions with them.','Human-Centred Designer profile: co-creation, participation'],
+['Critical and inquisitive','Asks the right questions, substantiates choices and dares to test a design until it breaks.','Workshop: analyst, “break it”; national profile: critical, inquiring attitude'],
+['Responsible','Naturally weighs safety, privacy, ethics and regulation, even when that slows things down.','Workshop: ethics and medical guidelines; quality &amp; regulatory'],
+['Persistent in complexity','Keeps the overview and stays on course in slow, uncertain care and innovation processes.','Workshop: dealing with slow processes, project overview'],
+['Learning and reflective','Takes charge of their own development, seeks feedback and keeps up in a fast-changing field.','National profile: professional development; talent-oriented education']];
+document.getElementById('hd').innerHTML=hd.map(([t,d,b])=>`<div class="card"><h3>${t}</h3><p style="font-size:15px">${d}</p><p class="note" style="margin:0">Source: ${b}</p></div>`).join('');
+
+/* vragen en export */
+const qs=['q1','q2','q3','q4','q5'].map(id=>document.getElementById(id));
+const who=['r_naam','r_org','r_persp'].map(id=>document.getElementById(id));
+[...qs,...who].forEach(t=>{t.value=get(t.id);t.addEventListener('input',()=>put(t.id,t.value));t.addEventListener('change',()=>put(t.id,t.value))});
+const msg=document.getElementById('msg'),out=document.getElementById('out');
+const qtext=q=>q.labels[0].textContent.replace(/^\d+ · /,'');
+const data=()=>({bron:'beroepsbeeld-medtech-engineer',versie:'concept-2026-12',taal:'en',ingevuld_op:new Date().toISOString(),
+respondent:{naam:who[0].value.trim(),organisatie:who[1].value.trim(),perspectief:who[2].value},
+vragen:qs.map((q,i)=>({nr:i+1,vraag:qtext(q),antwoord:q.value.trim()})),
+matrix:roles.flatMap((r,ri)=>ctx.map((c,ci)=>({rol:r.t,context:c,reactie:get(`r${ri}c${ci}`)?RL[get(`r${ri}c${ci}`)]:'',toelichting:get(`n${ri}c${ci}`).trim()})).filter(x=>x.reactie||x.toelichting))});
+const asText=d=>`Response to draft professional profile MedTech engineer\n${[d.respondent.naam,d.respondent.organisatie,d.respondent.perspectief].filter(Boolean).join(' · ')}\n\n`+
+d.vragen.map(v=>`${v.nr}. ${v.vraag}\n${v.antwoord||'(not answered)'}`).join('\n\n')+'\n\nResponses to the matrix\n'+(d.matrix.length?d.matrix.map(m=>`- ${m.rol} × ${m.context}: ${m.reactie||'no choice'}${m.toelichting?' – '+m.toelichting:''}`).join('\n'):'(none)');
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+document.getElementById('dl').addEventListener('click',()=>{const d=data(),json=JSON.stringify(d,null,2);
+const name=`profile-response${d.respondent.naam?'-'+slug(d.respondent.naam):''}-${d.ingevuld_op.slice(0,10)}.json`;
+try{const u=URL.createObjectURL(new Blob([json],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
+msg.textContent=`File ${name} is being downloaded. Please send it as an attachment to Menno de Wilde. Download not working? Use “Copy as text” instead.`;out.style.display='none'}
+catch(e){out.value=json;out.style.display='block';out.select();msg.textContent='Download is not possible here: copy the text below and send it instead.'}});
+document.getElementById('copy').addEventListener('click',async()=>{const txt=asText(data());out.value=txt;
+try{await navigator.clipboard.writeText(txt);msg.textContent='Copied. You can now paste the text into an email.';out.style.display='none'}catch(e){out.style.display='block';out.select();msg.textContent='Copying was blocked: select the text below and copy it yourself.'}});
+document.getElementById('clear').addEventListener('click',()=>{if(msg.dataset.arm!=='1'){msg.dataset.arm='1';msg.textContent='Click again to clear all your responses.';return}
+msg.dataset.arm='';[...qs,...who].forEach(q=>{q.value='';put(q.id,'')});roles.forEach((r,ri)=>ctx.forEach((c,ci)=>{put(`r${ri}c${ci}`,'');put(`n${ri}c${ci}`,'')}));out.style.display='none';cur=null;mxd.innerHTML='<span class="note">Choose a cell in the matrix.</span>';render();msg.textContent='Your responses have been cleared.'});
+}
+</script>
+</body>
+</html>
