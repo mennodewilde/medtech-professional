@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beroepsbeeld MedTech-engineer (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: uitnodigend en precies; een concept dat om reactie vraagt, niet een folder
+   IDEA: een werkblad bij een engineering-datasheet: de keten van hulpvraag tot gebruik, met invulruimte
+   PICTURE: de beroepsketen in vijf rollen als lus, met engineering-kern boven en mens & context onder
+   COLOUR and TYPE: lichte Fontys-variant: paars (MedTech), magenta (MGO), oranje (nieuw); Roboto
+   LAYOUT: titelstrook, held met keten, dan matrix als werkblad, dan wijzigingen, accenten, vragen */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#140c16);--ink:light-dark(#10131c,#e8ebf5);--mute:light-dark(#4b5165,#a3abc2);
+--co:light-dark(#663366,#c89bd0);--mg:light-dark(#d1006f,#ff5fae);--nw:light-dark(#e56b00,#ffa04d);
+--zone:light-dark(#f6f0f6,#1e1321);--zone2:light-dark(#ecdfec,#2b1c2f);--line:light-dark(#dccbdc,#3d2a42);--card:light-dark(#ffffff,#1a101c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Roboto Condensed",Roboto,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:600;margin-bottom:10px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.zone{background:var(--zone)}
+.strip{background:#663366;border-bottom:4px solid #e6007e;color:#fff;padding:12px max(5vw,16px);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+.strip b{font-family:"Roboto Condensed";font-weight:600}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{background:var(--zone2)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.lede{font-size:18px;color:var(--mute)}
+.fig{position:relative;min-height:330px;margin-top:22px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.kern{border-left:5px solid var(--nw);background:var(--zone);padding:18px 20px;border-radius:0 10px 10px 0;font:500 clamp(18px,2.2vw,22px)/1.4 "Roboto Condensed";max-width:900px}
+.kern small{display:block;font:13px Roboto;color:var(--mute);margin-top:8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+ul.tight{margin:0;padding-left:18px}ul.tight li{margin-bottom:5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:12px 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+/* matrix */
+.mx{display:grid;grid-template-columns:minmax(130px,1fr) repeat(4,minmax(0,1fr));gap:4px}
+.mx .h{background:var(--co);color:#fff;font:600 14px/1.25 "Roboto Condensed";padding:10px;border-radius:6px}
+.mx .r{background:var(--zone2);font:600 14px/1.25 "Roboto Condensed";padding:10px;border-radius:6px;border-left:5px solid var(--c)}
+.mx .r span{display:block;font:12px/1.35 Roboto;color:var(--mute);margin-top:4px}
+.mx button{position:relative;font:13px/1.35 Roboto;text-align:left;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;padding:10px 10px 22px;cursor:pointer;min-height:44px}
+.mx button:hover{border-color:var(--co)}.mx button[aria-pressed=true]{outline:3px solid var(--nw);outline-offset:-1px}
+.mx button i{position:absolute;right:6px;bottom:4px;font:600 12px Roboto;font-style:normal;padding:0 6px;border-radius:99px}
+.mx button i.ok{background:var(--co);color:#fff}.mx button i.tw{background:#e5a50a;color:#111}.mx button i.an{background:var(--nw);color:#fff}
+.core{margin-top:8px;background:var(--co);color:#fff;border-radius:6px;padding:12px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.core b{font-family:"Roboto Condensed"}
+.detail{margin-top:12px}
+.react{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.react button{font:600 14px Roboto;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.react button[aria-pressed=true]{background:var(--co);color:#fff;border-color:var(--co)}
+.detail textarea,.q textarea{width:100%;min-height:80px;font:16px/1.45 Roboto;color:var(--ink);background:var(--zone);border:1px solid var(--line);border-radius:6px;padding:10px;resize:vertical}
+textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--nw);outline-offset:2px}
+.count{font-size:14px;color:var(--mute);margin-top:8px}
+/* wijzigingen */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 14px "Roboto Condensed";background:var(--zone2)}
+.q{margin-bottom:16px}.q label{display:block;font-weight:600;margin-bottom:6px}
+.btn{font:600 15px Roboto;background:var(--co);color:#fff;border:0;border-radius:8px;padding:12px 18px;min-height:44px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--co);border:1px solid var(--co)}
+.note{font-size:13px;color:var(--mute)}
+#out{width:100%;min-height:180px;margin-top:10px;font:14px/1.45 ui-monospace,monospace;display:none}
+.acc{border-top:5px solid var(--c)}
+footer{font-size:13px;color:var(--mute)}
+a.doc{display:block;color:var(--ink);text-decoration:none;border-top:5px solid var(--co)}a.doc:hover{border-color:var(--mg)}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.mx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mx .corner,.mx .h{display:none}.mx .r{grid-column:1/-1}
+.mx button::before{content:attr(data-ctx);display:block;font-weight:600;font-size:12px;color:var(--co);margin-bottom:2px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#loop{animation:none!important}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="strip"><span><b>Concept ter bespreking</b> · beroepsbeeld bachelor MedTech (naam nog te bepalen)</span><span>Voorbereiding focusgroep maandag 12 januari 2027 · Fontys</span></div>
+<nav class="scroll" aria-label="Onderdelen">
+<a href="#beeld">Het beroepsbeeld</a><a href="#matrix">Rollen &amp; contexten</a><a href="#houding">Houding &amp; gedrag</a><a href="#wijzigingen">Wat is er nieuw</a><a href="#accenten">Twee accenten</a><a href="#vragen">Uw voorbereiding</a><a href="#sessie">De sessie</a><a href="#achtergrond">Achtergronddocumenten</a>
+</nav>
+
+<section class="band" id="beeld"><div class="wrap">
+<h1>De MedTech-engineer: van hulpvraag tot technologie die werkt in de praktijk</h1>
+<p class="lede" style="margin-top:14px">Fontys ontwikkelt binnen de bachelor Mens &amp; Techniek een opleiding voor engineers die technologie voor zorg en gezondheid ontwerpen, ontwikkelen, valideren en laten landen. Dit concept brengt twee bronnen samen: de voorlopige MedTech-profielmatrix en het huidige beroepsbeeld van de Mensgericht Ontwerper. Wij horen graag wat u herkent, wat u mist en wat anders moet.</p>
+<div class="fig" role="img" aria-label="De beroepsketen in vijf rollen: behoefte en eisen, productontwikkeling, systeemintegratie, test en validatie, implementatie en lifecycle. De middelste drie vormen de engineering-kern, de eerste en laatste staan het dichtst bij mens en context. Een pijl van implementatie terug naar behoefte sluit de lus."><svg id="chain"></svg></div>
+<div class="kern" style="margin-top:26px">De MedTech-engineer ontwerpt, ontwikkelt, valideert en implementeert veilige en bruikbare technologie voor zorg en gezondheid, door engineering, de medische context en de leefwereld van de gebruiker met elkaar te verbinden.<small>Conceptformulering: een samenvoeging van het MedTech-profiel en het beroepsbeeld van de Mensgericht Ontwerper.</small></div>
+</div></section>
+
+<section class="band zone" id="herkomst"><div class="wrap grid2">
+<div>
+<h2>Waar dit concept op rust</h2>
+<ul class="tight">
+<li><b>Werkveldgesprekken</b> met regionale MedTech-bedrijven, ziekenhuizen en kennisinstellingen in 2026.</li>
+<li><b>Workshop september 2026</b> met 22 deelnemers uit onderwijs en werkveld. Sterkste signalen: de brugfunctie tussen techniek en zorg, het ophalen van behoeften en eisen, implementatie in de zorgpraktijk, en quality &amp; regulatory.</li>
+<li><b>Profielmatrix MedTech v0.5</b> met vier beroepsrollen in vier medisch-technische contexten.</li>
+<li><b>Beroepsbeeld Mensgericht Ontwerper</b> uit het landelijk opleidingsprofiel Mens &amp; Techniek: ontwerpen en optimaliseren van oplossingen die de participatie van eindgebruikers in zorg en welzijn bevorderen, in co-creatie met betrokkenen.</li>
+</ul>
+</div>
+<div>
+<h2>Wat dit concept niet is</h2>
+<ul class="tight">
+<li>Geen vastgesteld profiel: het is een werkhypothese om samen aan te scherpen.</li>
+<li>Geen indeling in vier of vijf losse opleidingen. De matrix ordent het beroep; de opleiding blijft één samenhangend geheel.</li>
+<li>Orthopedische Technologie (orthesen, prothesen, orthopedische schoenen) blijft in deze sessie buiten beschouwing en komt apart aan bod.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="matrix"><div class="wrap">
+<h2>Vijf rollen in vier contexten</h2>
+<p>Een afgestudeerde begint niet in alle cellen, maar moet ze wel herkennen en ermee kunnen samenwerken. De kleur laat zien waar een beschrijving vandaan komt. Klik op een cel om te reageren; uw reacties blijven alleen in deze browser bewaard.</p>
+<div class="legend"><span style="--c:var(--co)">uit MedTech-profielmatrix</span><span style="--c:var(--mg)">uit beroepsbeeld Mensgericht Ontwerper</span><span style="--c:var(--nw)">nieuw of aangepast voorstel</span></div>
+<div class="mx" id="mx"></div>
+<div class="core"><b>Rode draad door alle rollen:</b><span>quality, regulatory &amp; ethiek</span><span>human-centred design &amp; co-creatie</span><span>systems engineering</span><span>data/AI, modelleren &amp; simuleren</span><span>kennis van mens &amp; gezondheid</span><span>duurzaamheid &amp; maakbaarheid</span><span>professioneel handelen &amp; brugfunctie</span></div>
+<div class="card detail" id="mxd" aria-live="polite"><span class="note">Kies een cel in de matrix.</span></div>
+<p class="count" id="count"></p>
+</div></section>
+
+<section class="band zone" id="houding"><div class="wrap">
+<h2>Houding en gedrag: wie de MedTech-engineer is</h2>
+<p>Een beroep is meer dan kennis en vaardigheden. In talentgericht onderwijs staan houding, gedrag en professionele identiteit gelijkwaardig naast wat iemand weet en kan. Onderstaande eerste schets komt uit dezelfde bronnen. Herkent u dit gedrag bij goede professionals in uw organisatie?</p>
+<div class="grid3" style="margin-top:14px" id="hd"></div>
+<p class="note" style="margin-top:10px">Concept. Gedragsvoorbeelden zijn bedoeld om op te reageren; in de sessie scherpen we ze aan met situaties uit uw praktijk.</p>
+</div></section>
+
+<section class="band" id="wijzigingen"><div class="wrap">
+<h2>Wat er verandert ten opzichte van de eerdere profielmatrix</h2>
+<p>Vijf aanpassingen, elk met de reden erbij. Juist hierover horen we graag of ze kloppen.</p>
+<table class="stack"><thead><tr><th>Aanpassing</th><th>Wat het betekent</th><th>Waarom</th></tr></thead><tbody>
+<tr><td>Nieuwe rol: Behoefte &amp; eisen</td><td>Een eigen rol voor het ophalen van gebruikers- en zorgbehoeften en die vertalen naar eisen en ontwerpconcepten.</td><td>Kern van de Mensgericht Ontwerper, en in de workshop het vaakst spontaan genoemd (requirements engineering, interviews met artsen en eindgebruikers).</td></tr>
+<tr><td>Application &amp; Lifecycle wordt Implementatie &amp; Lifecycle</td><td>Naast installatie en onderhoud ook implementatie, inpassing in de workflow, pilots in de zorg en advies aan betrokkenen.</td><td>Workshopdeelnemers zagen deze rol breder dan beschreven; adviseren is een kerntaak van de Mensgericht Ontwerper.</td></tr>
+<tr><td>Context 4 wordt Bewegen, participatie &amp; dagelijks leven</td><td>Revalidatie, slimme hulpmiddelen en zorg- en welzijnstechnologie thuis en in langdurige zorg.</td><td>Hier ligt het werkterrein van de Mensgericht Ontwerper; orthesen en prothesen (Orthopedische Technologie) vallen buiten deze sessie.</td></tr>
+<tr><td>Rode draad zichtbaarder en breder</td><td>Ethiek, kennis van mens en gezondheid en de brugfunctie staan er nu expliciet in.</td><td>In de workshop kwam de meeste feedback juist hier terecht; de brugfunctie bleek een beroepskenmerk, geen bijzaak.</td></tr>
+<tr><td>Houding en gedrag als eigen onderdeel</td><td>Naast rollen en kennis een eerste beschrijving van de beroepshouding, met gedrag dat je in de praktijk kunt zien.</td><td>In talentgericht onderwijs wegen houding en professionele identiteit even zwaar als kennis en vaardigheden; de workshop noemde veel signalen die over houding gaan.</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band zone" id="accenten"><div class="wrap">
+<h2>Eén beroep, twee accenten?</h2>
+<p>Een mogelijke uitwerking is één gedeelde basis met twee afstudeerrichtingen. Onderstaande verdeling is een eerste denkrichting om op te reageren, geen besluit.</p>
+<div class="grid2" style="margin-top:14px">
+<div class="card acc" style="--c:var(--co)"><h3>Accent MedTech-engineering</h3><p style="font-size:15px">Zwaartepunt in de engineering-kern: productontwikkeling, systeemintegratie, test en validatie. Werkt vaak aan het doorontwikkelen van een proof-of-concept tot een robuust, testbaar product.</p><ul class="tight" style="font-size:15px"><li><b>Typische plek:</b> MedTech-bedrijven en start-ups, R&amp;D-afdelingen, technische en klinisch-fysische diensten</li><li><b>Typisch beroepsproduct:</b> werkend prototype, systeemarchitectuur, verificatie- en validatierapport</li></ul></div>
+<div class="card acc" style="--c:var(--mg)"><h3>Accent mensgericht ontwerpen</h3><p style="font-size:15px">Zwaartepunt aan de buitenkant van de keten: behoeften en eisen, ontwerp in co-creatie, implementatie en inbedding bij de gebruiker. Werkt vaak met eindgebruikers en zorgprofessionals in hun eigen omgeving.</p><ul class="tight" style="font-size:15px"><li><b>Typische plek:</b> zorg- en welzijnsorganisaties, revalidatiecentra, ontwerp- en innovatieteams, hulpmiddelenleveranciers</li><li><b>Typisch beroepsproduct:</b> gebruikersonderzoek en eisenset, ontwerpconcept, implementatieplan</li></ul></div>
+</div>
+<p class="note" style="margin-top:10px">Typische plekken en producten zijn indicatief en gebaseerd op de bronnen hierboven; ze zijn nog niet bij werkgevers getoetst.</p>
+</div></section>
+
+<section class="band" id="vragen"><div class="wrap">
+<h2>Uw voorbereiding: vijf vragen</h2>
+<p>U hoeft niets in te vullen om mee te doen. Wie dat wel wil, kan hieronder antwoorden noteren en ze met de knop onderaan kopiëren, bijvoorbeeld om ze per mail te sturen of mee te nemen naar de sessie.</p>
+<div class="q"><label for="q1">1 · Wat doet deze professional bij u op een gewone werkdag, en in welke situatie maakt die echt het verschil?</label><textarea id="q1"></textarea></div>
+<div class="q"><label for="q2">2 · Welke rollen of contexten mist u, of zijn te smal beschreven?</label><textarea id="q2"></textarea></div>
+<div class="q"><label for="q3">3 · Herkent u twee accenten, of ziet u één beroep, of juist een andere indeling?</label><textarea id="q3"></textarea></div>
+<div class="q"><label for="q4">4 · Wat moet een startende professional minimaal weten en kunnen op het gebied van mens, gezondheid en regelgeving?</label><textarea id="q4"></textarea></div>
+<div class="q"><label for="q5">5 · Welke houding en welk gedrag verwacht u van een startende professional, en waaraan merkt u dat in de praktijk?</label><textarea id="q5"></textarea></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="copy">Kopieer mijn reacties</button><button class="btn ghost" id="clear">Wis mijn reacties</button></div>
+<p class="note" id="msg" aria-live="polite" style="margin-top:8px"></p>
+<textarea id="out" aria-label="Uw reacties als tekst" readonly></textarea>
+</div></section>
+
+<section class="band zone" id="sessie"><div class="wrap grid2">
+<div>
+<h2>De focusgroep op 12 januari</h2>
+<p>In circa twee uur werken we samen naar een gedeeld en gedragen beroepsbeeld. We beginnen bij uw eigen beeld van de praktijk, leggen dat naast dit concept en werken daarna in kleine groepen de belangrijkste beroepssituaties uit: wat vraagt zo'n situatie aan kennis, vaardigheden én houding, en welk beroepsproduct laat dat zien? We sluiten af met wat breed gedragen is en wat nog open ligt.</p>
+<p>Uw inbreng vormt de basis voor de taakgebieden en afstudeerrichtingen van de opleiding. U ontvangt na afloop een verslag, met de vraag of u zich daarin herkent.</p>
+</div>
+<div class="card">
+<h3>Kunt u niet aanwezig zijn?</h3>
+<p style="font-size:15px">Uw perspectief telt ook dan. Noteer uw antwoorden bij de vijf vragen, kopieer ze en stuur ze naar Menno de Wilde, projectleider. Wij nemen ze mee in de sessie, en we benoemen in het verslag welke perspectieven ontbraken.</p>
+<p style="font-size:15px;margin:0">Kent u iemand die hier niet mag ontbreken? Laat het ons weten.</p>
+</div>
+<footer style="grid-column:1/-1;margin-top:10px">Concept, december 2026. Gebaseerd op: profielmatrix MedTech v0.5 (juni 2026), opbrengsten workshop MedTech (september 2026), werkveldgesprekken 2026 en het landelijk opleidingsprofiel Mens &amp; Techniek 2025.</footer>
+</div></section>
+
+<section class="band" id="achtergrond"><div class="wrap">
+<h2>Achtergronddocumenten</h2>
+<p>De twee bronnen waarop dit concept het meest leunt.</p>
+<div class="grid2" style="margin-top:12px">
+<a class="card doc" href="profielmatrix-v0.5.html"><h3>Profielmatrix MedTech v0.5</h3><p style="font-size:15px;margin:0">Voorlopige profielmatrix met vier beroepsrollen in vier medisch-technische contexten, juni 2026. Concept.</p><span class="note">Webpagina</span></a>
+<a class="card doc" href="docs/landelijk-opleidingsprofiel-mens-en-techniek-2025.pdf"><h3>Landelijk opleidingsprofiel Mens &amp; Techniek 2025</h3><p style="font-size:15px;margin:0">Het landelijke profiel met competenties en eindniveaus, inclusief het beroepsbeeld van de Mensgericht Ontwerper (Fontys, p. 19).</p><span class="note">PDF, 4 MB</span></a>
+</div>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const C={m:'var(--co)',g:'var(--mg)',n:'var(--nw)'};
+const roles=[
+{t:'Behoefte & eisen',d:'Haalt behoeften op bij eindgebruikers, zorgprofessionals en andere betrokkenen, maakt de context eigen en vertaalt die naar eisen en ontwerpconcepten.',o:'n'},
+{t:'Productontwikkeling',d:'Ontwikkelt medische producten, devices, hulpmiddelen en subsystemen van idee naar werkend prototype.',o:'m'},
+{t:'Systeemintegratie',d:'Verbindt hardware, software, data, gebruikerscontext en medische eisen tot een samenhangend systeem.',o:'m'},
+{t:'Test & validatie',d:'Ontwikkelt en voert tests uit om aan te tonen dat technologie veilig, betrouwbaar en bruikbaar functioneert, ook samen met eindgebruikers.',o:'m'},
+{t:'Implementatie & lifecycle',d:'Begeleidt invoering, inpassing in de werkpraktijk, onderhoud en doorontwikkeling, en adviseert betrokkenen.',o:'n'}];
+const ctx=['Diagnostiek, meten & beeldvorming','Medische apparatuur, interventie & therapie','Monitoring, connected care & digitale systemen','Bewegen, participatie & dagelijks leven'];
+const cells=[
+[['Achterhaalt wat clinici en patiënten werkelijk van een meting of test nodig hebben en legt dat vast als eisen','n'],['Brengt workflow, gebruiksrisico’s en wensen van behandelaars in kaart en vertaalt die naar eisen en interfaceconcepten','n'],['Ontwerpt met patiënten, mantelzorgers en zorgverleners hoe monitoring past in dagelijks leven en zorgproces','n'],['Maakt de leefwereld van de eindgebruiker eigen en ontwerpt in co-creatie oplossingen die participatie bevorderen','g']],
+[['Ontwikkelt point-of-care devices, sensoren, readers of onderdelen van beeldvormende systemen','m'],['Ontwikkelt devices, accessoires of mechatronische subsystemen','m'],['Ontwikkelt wearables, meetoplossingen en connected monitoringproducten','m'],['Ontwikkelt revalidatieproducten, slimme hulpmiddelen en zorg- en welzijnstechnologie tot werkend prototype','n']],
+[['Verbindt optica, sensoren, microfluidics, software en dataverwerking','m'],['Brengt hardware, software, interfaces, veiligheidseisen en gebruikscontext samen','m'],['Verbindt sensoren, connectiviteit, data, algoritmen en zorginfrastructuur','m'],['Verbindt biomechanica, sensing, materiaalkeuze en dagelijks gebruik','m']],
+[['Toetst meetnauwkeurigheid, reproduceerbaarheid en systeemperformance','m'],['Test veiligheid, betrouwbaarheid, prestaties en systeemgedrag','m'],['Toetst signaalkwaliteit, robuustheid, dataketen en gebruik','m'],['Toetst functie, belasting, comfort en usability, samen met eindgebruikers','g']],
+[['Ondersteunt toepassing, configuratie, onderhoud en terugkoppeling naar ontwikkeling','m'],['Ondersteunt installatie, upgrades, storingsanalyse, training en productfeedback','m'],['Begeleidt deployment, configuratie, updates en gebruikersfeedback','m'],['Begeleidt aanpassing, personalisatie en inbedding thuis of in de zorgsituatie, en adviseert betrokkenen','n']]];
+const ORIG={m:'MedTech-profielmatrix',g:'beroepsbeeld Mensgericht Ontwerper',n:'nieuw of aangepast voorstel'};
+
+/* keten */
+const s=document.getElementById('chain');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const n=W<620;let o='';
+if(!n){const pad=10,gap=14,bw=(W-2*pad-4*gap)/5,bh=92,y=H/2-bh/2;
+const xs=roles.map((r,i)=>pad+i*(bw+gap));
+o+=`<rect x="${xs[1]-6}" y="${y-48}" width="${xs[3]+bw-xs[1]+12}" height="${bh+60}" rx="12" fill="var(--zone)"/>`;
+o+=`<text x="${xs[2]+bw/2}" y="${y-24}" text-anchor="middle" font-family="Roboto Condensed" font-weight="600" font-size="15" fill="var(--co)">engineering-kern</text>`;
+roles.forEach((r,i)=>{const x=xs[i],c=C[r.o];
+o+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="var(--card)" stroke="${c}" stroke-width="2"/>`;
+o+=`<rect x="${x}" y="${y}" width="${bw}" height="6" rx="3" fill="${c}"/>`;
+o+=`<text x="${x+bw/2}" y="${y+36}" text-anchor="middle" font-family="Roboto Condensed" font-weight="700" font-size="22" fill="${c}">${i+1}</text>`;
+const w=r.t.split(' & ');o+=`<text x="${x+bw/2}" y="${y+60}" text-anchor="middle" font-family="Roboto Condensed" font-weight="600" font-size="${bw<150?13:15}" fill="var(--ink)">${esc(w[0])}${w[1]?' &amp;':''}</text>`;
+if(w[1])o+=`<text x="${x+bw/2}" y="${y+78}" text-anchor="middle" font-family="Roboto Condensed" font-weight="600" font-size="${bw<150?13:15}" fill="var(--ink)">${esc(w[1])}</text>`;
+if(i<4)o+=`<path d="M${x+bw+2} ${y+bh/2} l${gap-4} 0" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar)"/>`});
+const yb=y+bh;
+o+=`<path id="loop" d="M${xs[4]+bw/2} ${yb+4} C ${xs[4]+bw/2} ${H-8}, ${xs[0]+bw/2} ${H-8}, ${xs[0]+bw/2} ${yb+8}" fill="none" stroke="var(--mg)" stroke-width="2.5" stroke-dasharray="8 8" marker-end="url(#am)" style="animation:dash 2s linear infinite"/>`;
+o+=`<text x="${W/2}" y="${H-14}" text-anchor="middle" font-size="14" fill="var(--mg)" font-weight="600">mens &amp; context: de praktijk voedt nieuwe vragen</text>`;
+}else{const bh=46,gap=10,x=W*0.08,bw=W*0.84,top=10;
+roles.forEach((r,i)=>{const y=top+i*(bh+gap),c=C[r.o];
+o+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="8" fill="var(--card)" stroke="${c}" stroke-width="2"/>`;
+o+=`<text x="${x+16}" y="${y+29}" font-family="Roboto Condensed" font-weight="700" font-size="17" fill="${c}">${i+1}</text>`;
+o+=`<text x="${x+40}" y="${y+29}" font-family="Roboto Condensed" font-weight="600" font-size="15" fill="var(--ink)">${esc(r.t)}</text>`});
+const yE=top+4*(bh+gap)+bh/2,yS=top+bh/2;
+o+=`<path id="loop" d="M${x} ${yE} C ${x-22} ${yE}, ${x-22} ${yS}, ${x-2} ${yS}" fill="none" stroke="var(--mg)" stroke-width="2.5" stroke-dasharray="6 6" marker-end="url(#am)" style="animation:dash 2s linear infinite"/>`;
+o+=`<text x="${W/2}" y="${top+5*(bh+gap)+14}" text-anchor="middle" font-size="13" fill="var(--mg)" font-weight="600">de praktijk voedt nieuwe vragen</text>`}
+s.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mg)"/></marker></defs>`+o;
+s.parentElement.style.minHeight=n?'310px':'330px'};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+/* opslag */
+const K='mt-beroepsbeeld-';
+const get=k=>{try{return localStorage.getItem(K+k)||''}catch(e){return''}};
+const put=(k,v)=>{try{v?localStorage.setItem(K+k,v):localStorage.removeItem(K+k)}catch(e){}};
+const RL={ok:'Herken ik',tw:'Twijfel',an:'Moet anders'};
+
+/* matrix */
+const mx=document.getElementById('mx'),mxd=document.getElementById('mxd'),count=document.getElementById('count');
+const badge=(r,c)=>{const v=get(`r${r}c${c}`);return v?`<i class="${v}">${RL[v]}</i>`:''};
+const render=()=>{mx.innerHTML='<div class="corner"></div>'+ctx.map(c=>`<div class="h">${esc(c)}</div>`).join('')+
+roles.map((r,ri)=>`<div class="r" style="--c:${C[r.o]}">${ri+1} · ${esc(r.t)}<span>${esc(r.d)}</span></div>`+cells[ri].map((x,ci)=>`<button type="button" style="--c:${C[x[1]]}" data-r="${ri}" data-c="${ci}" data-ctx="${esc(ctx[ci])}" aria-pressed="false">${esc(x[0])}${badge(ri,ci)}</button>`).join('')).join('');
+let n=0;roles.forEach((r,ri)=>ctx.forEach((c,ci)=>{if(get(`r${ri}c${ci}`))n++}));
+count.textContent=n?`U reageerde op ${n} van de 20 cellen.`:''};
+let cur=null;
+const open=(ri,ci)=>{cur=[ri,ci];mx.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==ri&&b.dataset.c==ci?'true':'false'));
+const x=cells[ri][ci],v=get(`r${ri}c${ci}`);
+mxd.innerHTML=`<h3>${esc(roles[ri].t)} · ${esc(ctx[ci])}</h3><p style="margin:0 0 4px">${esc(x[0])}.</p><p class="note" style="margin:0">Herkomst: ${ORIG[x[1]]}</p>
+<div class="react" role="group" aria-label="Uw reactie">${Object.keys(RL).map(k=>`<button type="button" data-v="${k}" aria-pressed="${v===k}">${RL[k]}</button>`).join('')}</div>
+<p class="note" style="margin:0 0 6px">Denk ook aan houding: welk gedrag maakt hier het verschil?</p><label for="cn" class="note">Toelichting (optioneel)</label><textarea id="cn"></textarea>`;
+const t=mxd.querySelector('#cn');t.value=get(`n${ri}c${ci}`);t.addEventListener('input',()=>put(`n${ri}c${ci}`,t.value))};
+mx.addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(+b.dataset.r,+b.dataset.c)});
+mxd.addEventListener('click',e=>{const b=e.target.closest('.react button');if(!b||!cur)return;const k=`r${cur[0]}c${cur[1]}`;put(k,get(k)===b.dataset.v?'':b.dataset.v);render();open(cur[0],cur[1])});
+render();
+
+/* houding */
+const hd=[
+['Verbindend','Spreekt de taal van onderzoekers, artsen, bedrijven en gebruikers, en zoekt actief contact met wie anders kijkt.','Workshop: de engineer als spil tussen betrokkenen; Mensgericht Ontwerper werkt in verbinding'],
+['Mensgericht','Neemt eindgebruikers en zorgprofessionals serieus als ontwerppartner en toetst aannames bij hen.','Beroepsbeeld Mensgericht Ontwerper: co-creatie, participatie'],
+['Kritisch en onderzoekend','Stelt de juiste vragen, onderbouwt keuzes en durft een ontwerp te testen tot het breekt.','Workshop: analist, “break it”; landelijk profiel: kritisch onderzoekende houding'],
+['Verantwoordelijk','Weegt veiligheid, privacy, ethiek en regelgeving vanzelfsprekend mee, ook als dat vertraagt.','Workshop: ethiek en medische richtlijnen; quality &amp; regulatory'],
+['Volhardend in complexiteit','Houdt overzicht en blijft koers houden in trage, onzekere zorg- en innovatieprocessen.','Workshop: omgaan met langzame processen, projectoverzicht'],
+['Lerend en reflectief','Neemt regie over de eigen ontwikkeling, vraagt feedback en blijft bij in een snel veranderend vakgebied.','Landelijk profiel: professionaliseren; talentgericht onderwijs']];
+document.getElementById('hd').innerHTML=hd.map(([t,d,b])=>`<div class="card"><h3>${t}</h3><p style="font-size:15px">${d}</p><p class="note" style="margin:0">Bron: ${b}</p></div>`).join('');
+
+/* vragen */
+const qs=['q1','q2','q3','q4','q5'].map(id=>document.getElementById(id));
+qs.forEach(t=>{t.value=get(t.id);t.addEventListener('input',()=>put(t.id,t.value))});
+const msg=document.getElementById('msg'),out=document.getElementById('out');
+const bundle=()=>{let t='Reactie op concept beroepsbeeld MedTech-engineer (focusgroep 12 januari 2027)\n\n';
+qs.forEach(q=>{t+=`${q.labels[0].textContent}\n${q.value.trim()||'(niet ingevuld)'}\n\n`});
+const rows=[];roles.forEach((r,ri)=>ctx.forEach((c,ci)=>{const v=get(`r${ri}c${ci}`),n=get(`n${ri}c${ci}`).trim();if(v||n)rows.push(`- ${r.t} × ${c}: ${v?RL[v]:'geen keuze'}${n?' – '+n:''}`)}));
+t+='Reacties op de matrix\n'+(rows.length?rows.join('\n'):'(geen)');return t};
+document.getElementById('copy').addEventListener('click',async()=>{const txt=bundle();out.value=txt;
+try{await navigator.clipboard.writeText(txt);msg.textContent='Gekopieerd. U kunt de tekst nu in een mail plakken.';out.style.display='none'}catch(e){out.style.display='block';out.select();msg.textContent='Kopiëren werd geblokkeerd: selecteer de tekst hieronder en kopieer die zelf.'}});
+document.getElementById('clear').addEventListener('click',()=>{if(msg.dataset.arm!=='1'){msg.dataset.arm='1';msg.textContent='Klik nogmaals om al uw reacties te wissen.';return}
+msg.dataset.arm='';qs.forEach(q=>{q.value='';put(q.id,'')});roles.forEach((r,ri)=>ctx.forEach((c,ci)=>{put(`r${ri}c${ci}`,'');put(`n${ri}c${ci}`,'')}));out.style.display='none';cur=null;mxd.innerHTML='<span class="note">Kies een cel in de matrix.</span>';render();msg.textContent='Uw reacties zijn gewist.'});
+}
+</script>
+</body>
+</html>

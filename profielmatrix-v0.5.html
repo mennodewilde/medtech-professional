@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profielmatrix MedTech v0.5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sober naslagblad
+   IDEA: de oorspronkelijke matrix als datasheet
+   PICTURE: de matrix zelf
+   COLOUR and TYPE: lichte Fontys-variant, paars en magenta; Roboto
+   LAYOUT: titel, matrix, voetnoot, terug-link */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140c16);--ink:light-dark(#1a1220,#efe6f0);--mute:light-dark(#5a4f5e,#b6a8ba);
+--co:light-dark(#663366,#c89bd0);--zone:light-dark(#f6f0f6,#1e1321);--zone2:light-dark(#ecdfec,#2b1c2f);--line:light-dark(#dccbdc,#3d2a42);--card:light-dark(#ffffff,#1a101c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+.strip{background:#663366;border-bottom:4px solid #e6007e;color:#fff;padding:12px max(5vw,16px);font-size:14px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(30px,4.5vw,46px)/1.08 "Roboto Condensed",Roboto,sans-serif;margin:0 0 12px;text-wrap:balance}
+p{max-width:70ch}a{color:var(--co)}
+.mx{display:grid;grid-template-columns:minmax(130px,1fr) repeat(4,minmax(0,1fr));gap:4px;margin-top:20px}
+.h{background:var(--co);color:#fff;font:600 15px/1.25 "Roboto Condensed",sans-serif;padding:10px;border-radius:6px}
+.h span,.r span{display:block;font:13px/1.35 Roboto;margin-top:4px;opacity:.9}
+.r{background:var(--zone2);font:600 15px/1.25 "Roboto Condensed",sans-serif;padding:10px;border-radius:6px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:14px;line-height:1.4}
+.foot{margin-top:8px;background:var(--zone);border-radius:6px;padding:12px;font-size:14px}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:700px){.mx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.corner,.h{display:none}.r{grid-column:1/-1}.c::before{content:attr(data-l);display:block;font-weight:700;font-size:12px;color:var(--co);margin-bottom:2px}}
+</style>
+</head>
+<body>
+<div class="strip">Achtergronddocument · concept juni 2026</div>
+<section class="band"><div class="wrap">
+<p><a href="index.html">← Terug naar het beroepsbeeld</a></p>
+<h1>Profielmatrix MedTech v0.5: beroepsrollen en contexten</h1>
+<p>De voorlopige profielmatrix uit juni 2026: vier beroepsrollen in vier medisch-technische contexten. Het geïntegreerde beroepsbeeld bouwt hierop voort.</p>
+<div class="mx" id="mx"></div>
+<div class="foot">Human-centred design, quality &amp; regulatory, data/AI, systems engineering en professionalisering lopen door alle beroepsrollen en toepassingscontexten heen.</div>
+<p class="note" style="margin-top:14px">Weergave van de profielmatrix v0.5 (Bachelor MedTech, Fontys, juni 2026). Concept, niet vastgesteld.</p>
+</div></section>
+<script>
+{
+const roles=[['Product Development Engineer','Ontwikkelt medische producten, devices, hulpmiddelen en subsystemen van idee naar werkend prototype.'],['Systems & Integration Engineer','Verbindt hardware, software, data, gebruikerscontext en medische eisen tot een samenhangend systeem.'],['Test & Validation Engineer','Ontwikkelt en voert tests uit om aan te tonen dat medische technologie veilig, betrouwbaar en bruikbaar functioneert.'],['Application & Lifecycle Engineer','Ondersteunt toepassing, installatie, onderhoud, doorontwikkeling en technische levensduur van medische technologie in de praktijk.']];
+const ctx=[['Diagnostiek, meten & beeldvorming',['Ontwikkelt point-of-care devices, sensoren, readers of onderdelen van beeldvormende systemen','Verbindt optica, sensoren, microfluidics, software en dataverwerking','Toetst meetnauwkeurigheid, reproduceerbaarheid en systeemperformance','Ondersteunt toepassing, configuratie, onderhoud en terugkoppeling uit de praktijk naar ontwikkeling']],
+['Medische apparatuur, interventie & therapie',['Ontwikkelt devices, accessoires of mechatronische subsystemen','Brengt hardware, software, interfaces, veiligheidseisen en gebruikscontext samen','Test veiligheid, betrouwbaarheid, prestaties en systeemgedrag','Ondersteunt installatie, upgrades, storinganalyse, training en productfeedback']],
+['Monitoring, connected care & digitale medische systemen',['Ontwikkelt wearables, meetoplossingen en connected monitoringproducten','Verbindt sensoren, connectiviteit, data, algoritmen en zorginfrastructuur','Toetst signaalkwaliteit, robuustheid, dataketen en gebruik','Begeleidt deployment, configuratie, onderhoud, updates en gebruikersfeedback']],
+['Bewegen, revalidatie & hulpmiddelen',['Ontwikkelt orthesen, prothesen, revalidatieproducten en slimme hulpmiddelen','Verbindt biomechanica, sensing, pasvorm, materiaalkeuze en dagelijks gebruik','Toetst functie, belasting, comfort, pasvorm en usability','Ondersteunt aanpassing, onderhoud, personalisatie en doorontwikkeling']]];
+const e=s=>s.replace(/&/g,'&amp;');
+document.getElementById('mx').innerHTML='<div class="corner"></div>'+roles.map(r=>`<div class="h">${e(r[0])}<span>${e(r[1])}</span></div>`).join('')+ctx.map(c=>`<div class="r">${e(c[0])}</div>`+c[1].map((t,i)=>`<div class="c" data-l="${e(roles[i][0])}">${e(t)}</div>`).join('')).join('');
+}
+</script>
+</body>
+</html>
